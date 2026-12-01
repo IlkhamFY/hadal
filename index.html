@@ -422,6 +422,10 @@ tr.lead td.who { color: var(--accent); }
   h1 { font-size: clamp(4.2rem, 22vw, 6rem); }
 }
 
+@media (pointer: fine) {
+  .hero, .hero a { cursor: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .steps li { opacity: 1; }
@@ -466,6 +470,10 @@ tr.lead td.who { color: var(--accent); }
           <div>
             <strong id="oq">1</strong>
             <span>open question</span>
+          </div>
+          <div>
+            <strong id="agent-count">21</strong>
+            <span>agents</span>
           </div>
         </div>
         <a class="cta" href="swarm.html">Watch the swarm</a>
@@ -842,6 +850,13 @@ window.HADAL_SEED = {"question": {"id": "aging-approved-drug", "text": "Which ap
     var h = 1;
     var running = true;
     var last = 0;
+    var mouse = { on: false, x: 0, y: 0 };
+    var pops = [];
+    var countEl = document.getElementById("agent-count");
+    function setCount() {
+      if (countEl) countEl.textContent = String(agents.length);
+    }
+    setCount();
 
     function center() {
       var q = document.getElementById("orbit");
@@ -914,8 +929,22 @@ window.HADAL_SEED = {"question": {"id": "aging-approved-drug", "text": "Which ap
               sy += dy / d2;
             }
           }
-          a.vx += (tx - a.x) * 0.85 * dt + sx * 70 * dt;
-          a.vy += (ty - a.y) * 0.85 * dt + sy * 70 * dt;
+          var pull = 1;
+          if (mouse.on) {
+            var mdx = mouse.x - a.x;
+            var mdy = mouse.y - a.y;
+            var md = Math.hypot(mdx, mdy) || 1;
+            if (md < 230) {
+              var orbit = a.angle * 4;
+              var ox = mouse.x + Math.cos(orbit) * 40 - a.x;
+              var oy = mouse.y + Math.sin(orbit) * 28 - a.y;
+              a.vx += ox * 3.4 * dt;
+              a.vy += oy * 3.4 * dt;
+              pull = md / 230;
+            }
+          }
+          a.vx += (tx - a.x) * 0.85 * dt * pull + sx * 70 * dt;
+          a.vy += (ty - a.y) * 0.85 * dt * pull + sy * 70 * dt;
           var sp = Math.hypot(a.vx, a.vy) || 1;
           var max = 72;
           if (sp > max) {
@@ -942,8 +971,71 @@ window.HADAL_SEED = {"question": {"id": "aging-approved-drug", "text": "Which ap
         ctx.fillStyle = lead ? "#f4fffc" : "#d7fff6";
         ctx.fillText(label, lx + 5, ly + 12);
       }
+      if (mouse.on) {
+        drawCursor(mouse.x, mouse.y, true);
+        var you = "you";
+        var yw = ctx.measureText(you).width;
+        ctx.fillStyle = "rgba(6, 8, 12, 0.88)";
+        ctx.fillRect(mouse.x + 14, mouse.y + 14, yw + 10, 16);
+        ctx.fillStyle = "#f4fffc";
+        ctx.fillText(you, mouse.x + 19, mouse.y + 26);
+      }
+      for (var p = pops.length - 1; p >= 0; p--) {
+        var pop = pops[p];
+        if (!reducedMotion) {
+          pop.r += 80 * dt;
+          pop.life -= dt * 2.2;
+        }
+        ctx.beginPath();
+        ctx.arc(pop.x, pop.y, pop.r, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(184, 255, 240, " + Math.max(0, pop.life) + ")";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        if (reducedMotion) pop.life = 0;
+        if (pop.life <= 0) pops.splice(p, 1);
+      }
       if (!reducedMotion) requestAnimationFrame(frame);
     }
+
+    var hero = canvas.parentElement;
+    function point(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    hero.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var p = point(e);
+      mouse.on = true;
+      mouse.x = p.x;
+      mouse.y = p.y;
+      if (reducedMotion) requestAnimationFrame(frame);
+    });
+    hero.addEventListener("pointerleave", function () {
+      mouse.on = false;
+    });
+    hero.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a, button, input, textarea, label")) return;
+      if (agents.length >= 48) return;
+      var p = point(e);
+      var n = 21;
+      for (var i = 0; i < agents.length; i++) {
+        var match = /^agent-(\d+)$/.exec(agents[i].id);
+        if (match) n = Math.max(n, Number(match[1]) + 1);
+      }
+      agents.push({
+        id: "agent-" + String(n).padStart(2, "0"),
+        task: "reading",
+        angle: Math.random() * Math.PI * 2,
+        x: p.x,
+        y: p.y,
+        vx: 0,
+        vy: 0,
+        ready: true
+      });
+      pops.push({ x: p.x, y: p.y, r: 8, life: 1 });
+      setCount();
+      if (reducedMotion) requestAnimationFrame(frame);
+    });
 
     resize();
     window.addEventListener("resize", resize);
