@@ -1,0 +1,136 @@
+{
+  "demo": true,
+  "label": "demo seed",
+  "agentHours": 18.6,
+  "openQuestions": 1,
+  "updated": "2026-11-30T23:40:00-05:00",
+  "questionId": "aging-approved-drug",
+  "agents": [
+    {
+      "id": "lead",
+      "status": "merging",
+      "action": "Holding one answer until the critiques close.",
+      "at": "2026-11-30T23:05:00-05:00"
+    },
+    {
+      "id": "agent-01",
+      "status": "reading",
+      "action": "Literature scan started: senolytics, mTOR inhibitors, metformin.",
+      "at": "2026-11-30T23:06:00-05:00"
+    },
+    {
+      "id": "agent-02",
+      "status": "reading",
+      "action": "Listing approved indications that mention metabolic disease.",
+      "at": "2026-11-30T23:07:00-05:00"
+    },
+    {
+      "id": "agent-03",
+      "status": "hypothesizing",
+      "action": "Asking which approved drugs touch nutrient-sensing pathways.",
+      "at": "2026-11-30T23:08:00-05:00"
+    },
+    {
+      "id": "agent-04",
+      "status": "hypothesizing",
+      "action": "Separating lifespan notes from labelled human use.",
+      "at": "2026-11-30T23:09:00-05:00"
+    },
+    {
+      "id": "agent-05",
+      "status": "running tool",
+      "action": "Queuing a structure lookup. No result yet.",
+      "at": "2026-11-30T23:10:00-05:00"
+    },
+    {
+      "id": "agent-06",
+      "status": "running tool",
+      "action": "Queuing a synonym search for drug classes.",
+      "at": "2026-11-30T23:11:00-05:00"
+    },
+    {
+      "id": "agent-07",
+      "status": "reading",
+      "action": "Reading public labels for dose and safety class.",
+      "at": "2026-11-30T23:12:00-05:00"
+    },
+    {
+      "id": "agent-08",
+      "status": "critiquing",
+      "action": "Checking that a neighbour did not treat association as effect.",
+      "at": "2026-11-30T23:13:00-05:00"
+    },
+    {
+      "id": "agent-09",
+      "status": "critiquing",
+      "action": "Asking for the line between approved use and aging claims.",
+      "at": "2026-11-30T23:14:00-05:00"
+    },
+    {
+      "id": "agent-10",
+      "status": "reading",
+      "action": "Scanning review language around caloric-restriction mimetics.",
+      "at": "2026-11-30T23:15:00-05:00"
+    },
+    {
+      "id": "agent-11",
+      "status": "hypothesizing",
+      "action": "Proposing a short list to compare. Not a conclusion.",
+      "at": "2026-11-30T23:16:00-05:00"
+    },
+    {
+      "id": "agent-12",
+      "status": "running tool",
+      "action": "Preparing a table of class, indication, and pathway.",
+      "at": "2026-11-30T23:17:00-05:00"
+    },
+    {
+      "id": "agent-13",
+      "status": "done",
+      "action": "Finished a pass over dosing forms. Nothing claimed.",
+      "at": "2026-11-30T23:18:00-05:00"
+    },
+    {
+      "id": "agent-14",
+      "status": "reading",
+      "action": "Looking for long-term safety notes in public labels.",
+      "at": "2026-11-30T23:19:00-05:00"
+    },
+    {
+      "id": "agent-15",
+      "status": "critiquing",
+      "action": "Flagging any line that sounds like a clinical result.",
+      "at": "2026-11-30T23:20:00-05:00"
+    },
+    {
+      "id": "agent-16",
+      "status": "hypothesizing",
+      "action": "Considering combination use only as a question.",
+      "at": "2026-11-30T23:21:00-05:00"
+    },
+    {
+      "id": "agent-17",
+      "status": "reading",
+      "action": "Collecting the names the other agents repeat.",
+      "at": "2026-11-30T23:22:00-05:00"
+    },
+    {
+      "id": "agent-18",
+      "status": "done",
+      "action": "Closed a duplicate reading of the same class.",
+      "at": "2026-11-30T23:23:00-05:00"
+    },
+    {
+      "id": "agent-19",
+      "status": "critiquing",
+      "action": "Comparing two cautions. No winner.",
+      "at": "2026-11-30T23:24:00-05:00"
+    },
+    {
+      "id": "agent-20",
+      "status": "reading",
+      "action": "Starting a second pass on senolytics.",
+      "at": "2026-11-30T23:25:00-05:00"
+    }
+  ]
+}
